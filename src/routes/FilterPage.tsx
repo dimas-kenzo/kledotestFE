@@ -43,7 +43,6 @@ export default function FilterPage() {
               <Combobox
                 name="regency"
                 options={data.regencies}
-                disabled={!data.selectedProvince}
               />
             </div>
 
@@ -54,7 +53,6 @@ export default function FilterPage() {
               <Combobox
                 name="district"
                 options={data.districts}
-                disabled={!data.selectedRegency}
               />
             </div>
 
