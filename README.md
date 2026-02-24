@@ -1,73 +1,124 @@
-# React + TypeScript + Vite
+# Frontend Assessment – Filter Wilayah Indonesia
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi ini dibuat untuk memenuhi kebutuhan technical test Frontend menggunakan:
 
-Currently, two official plugins are available:
+- React + Vite
+- React Router (Data Mode)
+- Tailwind CSS
+- Tanpa library tambahan
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Fitur Utama
 
-## React Compiler
+- Filter wilayah bertingkat:
+  - Provinsi
+  - Kota/Kabupaten
+  - Kecamatan
+- Data combobox dinamis berdasarkan pilihan sebelumnya
+- State filter tersimpan di URL (tidak hilang saat refresh)
+- Breadcrumb menampilkan wilayah aktif
+- Tombol reset untuk kembali ke kondisi awal
+- Menggunakan React Router **Data Loader**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧪 Cara Menjalankan Project
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1️⃣ Install dependency
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+npm install
+2️⃣ Jalankan aplikasi
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Aplikasi akan berjalan di:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+http://localhost:5173
+🧪 Cara Pengujian Sesuai Soal
+✅ Kondisi awal
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Saat pertama dibuka:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Hanya combobox Provinsi yang aktif
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Kota/Kabupaten & Kecamatan masih kosong / disabled
+
+✅ Pilih Provinsi
+
+Kota/Kabupaten akan terisi sesuai provinsi yang dipilih
+
+✅ Pilih Kota/Kabupaten
+
+Kecamatan akan terisi sesuai kota/kabupaten yang dipilih
+
+✅ Refresh browser
+
+Setelah memilih wilayah:
+
+Contoh:
+
+Provinsi → Jawa Barat  
+Kota → Kota Bandung  
+Kecamatan → Coblong
+
+Lalu refresh browser.
+
+➡️ Data tidak hilang karena state disimpan di URL.
+
+✅ Breadcrumb
+
+Breadcrumb akan menampilkan:
+
+Indonesia › Provinsi › Kota/Kabupaten › Kecamatan
+
+Sesuai filter aktif.
+
+✅ Tombol Reset
+
+Tombol reset akan:
+
+Menghapus semua filter
+
+Kembali ke kondisi awal
+
+🗂 Struktur Folder
+src/
+├── components/
+│   ├── Breadcrumb.tsx
+│   └── Combobox.tsx
+├── data/
+│   └── regions.ts
+├── loaders/
+│   └── regionLoader.ts
+├── routes/
+│   └── FilterPage.tsx
+├── router.tsx
+└── main.tsx
+⚙️ Pendekatan Teknis
+React Router Data Mode
+
+Data wilayah di-load menggunakan loader berdasarkan query params:
+
+/?province=xx&regency=xx&district=xx
+
+Sehingga:
+
+Tidak perlu global state
+
+State tetap ada saat refresh
+
+URL dapat dibagikan
+
+Styling
+
+Menggunakan Tailwind CSS tanpa UI library tambahan.
+
+📌 Catatan
+
+Data wilayah menggunakan data dummy lokal
+
+Tidak ada API eksternal
+
+Fokus pada arsitektur React Router & state berbasis URL
+
+🚀 Build Production
+npm run build
